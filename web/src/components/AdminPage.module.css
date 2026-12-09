@@ -1,0 +1,94 @@
+
+.centered { min-height: 100dvh; display: grid; place-items: center; padding: 24px; }
+.mutedText, .sectionHeading > span { color: var(--muted); font-size: 13px; }
+.page, .loginPage { min-height: 100dvh; }
+.header, .loginHeader { border-bottom: 1px solid var(--line); }
+.headerInner, .loginHeader, .main, .loginMain { width: min(calc(100% - 48px), var(--content-width)); margin-inline: auto; }
+.headerInner, .loginHeader { min-height: 62px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
+.headerActions, .brandLine, .formActions, .roomActions, .rowActions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.brandLine { color: var(--text); font-weight: 750; }
+.brandLine:hover, .textButton:hover { text-decoration: none; }
+.brandMark { width: 31px; aspect-ratio: 1; border: 1px solid var(--line-strong); border-radius: 7px; display: grid; place-items: center; color: var(--accent); background: var(--accent-soft); font-family: var(--font-display); }
+.headerDivider, .headerSection, .textLink { color: var(--muted); font-size: 13px; }
+.textLink { padding: 4px; }
+.main { padding-block: clamp(27px, 5vw, 52px) 64px; }
+.loginMain { max-width: 450px; margin-block: clamp(32px, 9vh, 98px) 48px; }
+.loginPanel, .listSection, .editor, .loadingPanel { border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+.loginPanel, .editor, .listSection { padding: clamp(16px, 3vw, 28px); }
+.loginPanel { border-top: 3px solid var(--line-strong); }
+.kicker { color: var(--accent); font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+.loginTitle, .pageTitle { margin: 0; font: 700 clamp(28px, 5vw, 44px)/1.19 var(--font-display); }
+.loginDescription { color: var(--muted); font-size: 14px; margin: 11px 0 19px; }
+.loginForm, .editorForm { display: grid; gap: 9px; }
+.editorForm { gap: 17px; }
+.field { display: grid; gap: 6px; }
+.fieldLabel { color: var(--text-secondary); font-size: 13px; font-weight: 650; }
+.textInput, .textarea {
+  width: 100%; min-width: 0; min-height: 43px; padding: 9px 12px;
+  background: var(--bg-deep); border: 1px solid var(--line-strong); border-radius: 8px;
+}
+.textarea { min-height: 110px; resize: vertical; }
+.loginForm .primaryButton { width: 100%; margin-top: 8px; }
+.fieldError { color: var(--danger); font-size: 13px; margin: 0; }
+.primaryButton, .secondaryButton, .textButton, .dangerButton {
+  display: inline-flex; align-items: center; justify-content: center; width: fit-content; min-height: 34px;
+  padding: 5px 11px; border-radius: 7px; border: 1px solid var(--line-strong); background: transparent;
+  color: var(--text); font-weight: 650; font-size: 13px; white-space: nowrap;
+}
+.primaryButton { min-height: 40px; padding-inline: 16px; color: var(--ink); background: var(--accent); border-color: var(--accent); }
+.primaryButton:hover:not(:disabled) { background: var(--accent-strong); }
+.secondaryButton:hover:not(:disabled), .textButton:hover:not(:disabled) { background: var(--surface-hover); }
+.textButton { color: var(--accent); border-color: transparent; padding-inline: 7px; }
+.dangerButton { color: var(--danger); border-color: var(--danger-line); }
+.dangerButton:hover:not(:disabled) { background: var(--danger-soft); }
+.primaryButton:disabled, .secondaryButton:disabled, .dangerButton:disabled { opacity: .54; }
+.pageHeading, .sectionHeading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 15px; }
+.pageHeading { margin-bottom: 21px; }
+.sectionHeading { margin-bottom: 15px; }
+.sectionHeading h2 { margin: 0; font: 700 22px/1.25 var(--font-display); }
+.notice { padding: 9px 14px; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--line-strong); border-radius: 8px; margin-bottom: 12px; }
+.summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.summaryItem, .loadingPanel { display: grid; align-content: start; gap: 7px; padding: clamp(12px, 2vw, 19px); color: var(--muted); }
+.summaryItem { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 13px; }
+.summaryItem strong { color: var(--text); font-size: clamp(16px, 3vw, 25px); font-weight: 720; overflow-wrap: anywhere; }
+.numeric, .roomNumber, .logDuration { font-variant-numeric: tabular-nums; }
+.tabs { display: flex; flex-wrap: wrap; gap: 5px; margin: 22px 0 14px; padding: 5px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg-deep); }
+.tab { min-height: 36px; padding: 4px 12px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--muted); font-size: 13px; }
+.tab:hover { background: var(--surface); }
+.tabActive, .tabActive:hover { color: var(--accent); background: var(--accent-soft); border-color: var(--line-strong); font-weight: 700; }
+.tabCount { margin-left: 7px; font-size: 11px; }
+.editor { margin-bottom: 14px; }
+.formActions .textInput { width: min(300px, 100%); flex: 1 1 160px; }
+.adminUsers { margin-top: 14px; }
+.adminUser, .roomHeader, .adminRoomRow, .puzzleHeader, .puzzleRow, .logHeader, .logRow { display: grid; align-items: center; gap: 8px 13px; min-width: 0; padding: 10px 9px; }
+.adminUser, .adminRoomRow, .puzzleRow, .logItem { border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.adminUser { grid-template-columns: minmax(0, 1fr) minmax(57px, 140px) 66px; }
+.roomHeader, .adminRoomRow { grid-template-columns: minmax(105px, 1.15fr) minmax(105px, 1fr) 60px 42px 42px minmax(93px, auto); }
+.puzzleHeader, .puzzleRow { grid-template-columns: minmax(90px, .7fr) minmax(130px, 1.6fr) 56px minmax(92px, auto); }
+.logHeader, .logRow { grid-template-columns: minmax(90px, .8fr) minmax(110px, 1.4fr) minmax(45px, .45fr) minmax(46px, .35fr) 45px; }
+.roomHeader, .puzzleHeader, .logHeader { color: var(--muted); font-size: 12px; background: var(--bg-deep); border-radius: 7px 7px 0 0; }
+.roomIdentity, .logQuestion, .logAnswer { display: grid; gap: 2px; }
+.roomIdentity span, .roomPuzzle, .roomStatus, .roomNumber, .puzzleSurface, .usedState, .logTime, .logDuration, .logQuestion em, .logAnswer em { color: var(--muted); font-size: 13px; font-style: normal; }
+.puzzleTitle { font-weight: 720; }
+.roomActions, .rowActions { gap: 3px; }
+.emptyState { display: grid; gap: 4px; text-align: center; padding: 30px 12px; color: var(--muted); font-size: 13px; background: var(--bg-deep); border-radius: 8px; }
+.emptyState strong { color: var(--text); font-size: 15px; }
+.logDetail { padding: 9px 11px; color: var(--text-secondary); background: var(--bg-deep); border-radius: 8px; font-size: 13px; }
+.logDetail p { margin: 0; }
+.logDetail pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 730px) {
+  .headerInner, .loginHeader, .main, .loginMain { width: calc(100% - 30px); }
+  .roomHeader, .puzzleHeader, .logHeader { display: none; }
+  .adminRoomRow { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .roomIdentity { grid-column: 1 / -1; }
+  .roomNumber:nth-child(4)::before { content: '在线 '; }
+  .roomNumber:nth-child(5)::before { content: '提问 '; }
+  .puzzleRow, .logRow { grid-template-columns: minmax(0, 1fr) auto; }
+  .puzzleTitle, .puzzleSurface, .logQuestion { grid-column: 1 / -1; }
+  .logQuestion { grid-row: 2; }
+}
+@media (max-width: 500px) {
+  .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tab { padding-inline: 8px; }
+  .headerInner { padding-block: 8px; }
+}

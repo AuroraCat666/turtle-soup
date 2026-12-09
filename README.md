@@ -13,10 +13,10 @@
 
 ## 快速开始
 
-游戏源码位于 [Gitea 仓库](https://git.yuncishu.xyz/yuncishu/turtle-soup)。使用 **Node.js 22** 和 npm。
+使用 **Node.js 22** 和 npm。
 
 ```bash
-git clone https://git.yuncishu.xyz/yuncishu/turtle-soup.git
+git clone https://github.com/AuroraCat666/turtle-soup.git
 cd turtle-soup
 cp .env.example .env
 npm ci
