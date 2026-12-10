@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import Database from 'better-sqlite3'
 import { ADVANCED_PUZZLES } from './advancedPuzzles.js'
+import { ARCHIVE_PUZZLES } from './archivePuzzles.js'
 import { migrateFeatures } from './featureSchema.js'
 import { RESEARCH_PUZZLES } from './researchPuzzles.js'
 import { SAMPLE_PUZZLES } from './samplePuzzles.js'
@@ -168,6 +169,24 @@ function migrateRoomsTable(db) {
   db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_rooms_code ON rooms (code)')
 }
 
+export function seedIllustratedPuzzleCatalog(db) {
+  const seedIllustratedPuzzles = db.transaction((batchId, puzzles, priority) => {
+    const batch = db.prepare('INSERT OR IGNORE INTO puzzle_seed_batches (id) VALUES (?)').run(batchId)
+    if (!batch.changes) return
+    const insert = db.prepare(`
+      INSERT INTO puzzles (title, surface, bottom, key_points, used, sort_priority, created_at, cover)
+      VALUES (?, ?, ?, ?, 0, ?, ?, ?)
+    `)
+    for (const puzzle of puzzles) {
+      const cover = fs.readFileSync(new URL('../assets/puzzles/' + puzzle.coverFile, import.meta.url))
+      insert.run(puzzle.title, puzzle.surface, puzzle.bottom, JSON.stringify(puzzle.keyPoints), priority, nowIso(),
+        'data:image/jpeg;base64,' + cover.toString('base64'))
+    }
+  })
+  seedIllustratedPuzzles('research-mysteries-v1', RESEARCH_PUZZLES, 2)
+  seedIllustratedPuzzles('archive-mysteries-v1', ARCHIVE_PUZZLES, 3)
+}
+
 export function initDatabase(dbPath) {
   if (dbPath !== ':memory:') {
     fs.mkdirSync(path.dirname(dbPath), { recursive: true })
@@ -207,19 +226,7 @@ export function initDatabase(dbPath) {
     }
   })()
 
-  db.transaction(() => {
-    const batch = db.prepare('INSERT OR IGNORE INTO puzzle_seed_batches (id) VALUES (?)').run('research-mysteries-v1')
-    if (!batch.changes) return
-    const insert = db.prepare(`
-      INSERT INTO puzzles (title, surface, bottom, key_points, used, sort_priority, created_at, cover)
-      VALUES (?, ?, ?, ?, 0, 2, ?, ?)
-    `)
-    for (const puzzle of RESEARCH_PUZZLES) {
-      const cover = fs.readFileSync(new URL('../assets/puzzles/' + puzzle.coverFile, import.meta.url))
-      insert.run(puzzle.title, puzzle.surface, puzzle.bottom, JSON.stringify(puzzle.keyPoints), nowIso(),
-        'data:image/jpeg;base64,' + cover.toString('base64'))
-    }
-  })()
+  seedIllustratedPuzzleCatalog(db)
 
   db.transaction(() => {
     const batch = db.prepare('INSERT OR IGNORE INTO puzzle_seed_batches (id) VALUES (?)').run('retire-original-public-catalog')

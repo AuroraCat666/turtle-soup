@@ -202,17 +202,18 @@ test('多个房间的消息与在线人数互相隔离', () => {
   }
 })
 
-test('内置题库包含十四条原创汤，四条新汤置顶并带独立封面', () => {
+test('内置题库包含十九条原创汤，五条新汤置顶并带独立封面', () => {
   const db = initDatabase(':memory:')
   try {
     const puzzles = listPuzzles(db)
-    assert.equal(puzzles.length, 14)
-    assert.equal(puzzles.filter((puzzle) => puzzle.title.startsWith('【红汤】')).length, 7)
-    assert.equal(puzzles.filter((puzzle) => puzzle.title.startsWith('【清汤】')).length, 7)
-    assert.equal(new Set(puzzles.map((puzzle) => puzzle.title)).size, 14)
-    const top = puzzles.slice(0, 4)
+    assert.equal(puzzles.length, 19)
+    assert.equal(puzzles.filter((puzzle) => puzzle.title.startsWith('【红汤】')).length, 9)
+    assert.equal(puzzles.filter((puzzle) => puzzle.title.startsWith('【清汤】')).length, 10)
+    assert.equal(new Set(puzzles.map((puzzle) => puzzle.title)).size, 19)
+    const top = puzzles.slice(0, 5)
     assert.deepEqual(top.map((puzzle) => puzzle.title), [
-      '【红汤】雾里最后一声', '【红汤】淹在白漆下的院子', '【清汤】先到达的信', '【清汤】准点早发的列车',
+      '【红汤】没吵醒任何人的温室', '【红汤】墙上漂过去的人', '【清汤】锁门后的一步棋',
+      '【清汤】少了一圈的录音', '【清汤】两本相反的月食日志',
     ])
     assert.ok(top.every((puzzle) => puzzle.hasCover))
     for (const puzzle of puzzles) {
