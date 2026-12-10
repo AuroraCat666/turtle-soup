@@ -3,6 +3,7 @@ import path from 'node:path'
 import Database from 'better-sqlite3'
 import { ADVANCED_PUZZLES } from './advancedPuzzles.js'
 import { migrateFeatures } from './featureSchema.js'
+import { RESEARCH_PUZZLES } from './researchPuzzles.js'
 import { SAMPLE_PUZZLES } from './samplePuzzles.js'
 
 const SCHEMA = `
@@ -203,6 +204,20 @@ export function initDatabase(dbPath) {
     `)
     for (const puzzle of ADVANCED_PUZZLES) {
       insert.run(puzzle.title, puzzle.surface, puzzle.bottom, JSON.stringify(puzzle.keyPoints), nowIso())
+    }
+  })()
+
+  db.transaction(() => {
+    const batch = db.prepare('INSERT OR IGNORE INTO puzzle_seed_batches (id) VALUES (?)').run('research-mysteries-v1')
+    if (!batch.changes) return
+    const insert = db.prepare(`
+      INSERT INTO puzzles (title, surface, bottom, key_points, used, sort_priority, created_at, cover)
+      VALUES (?, ?, ?, ?, 0, 2, ?, ?)
+    `)
+    for (const puzzle of RESEARCH_PUZZLES) {
+      const cover = fs.readFileSync(new URL('../assets/puzzles/' + puzzle.coverFile, import.meta.url))
+      insert.run(puzzle.title, puzzle.surface, puzzle.bottom, JSON.stringify(puzzle.keyPoints), nowIso(),
+        'data:image/jpeg;base64,' + cover.toString('base64'))
     }
   })()
 

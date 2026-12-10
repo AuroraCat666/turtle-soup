@@ -228,6 +228,7 @@ export class GameService {
             id: puzzleRow.id,
             title: puzzleRow.title,
             surface: puzzleRow.surface,
+            hasCover: puzzleRow.hasCover,
             bottom: room.status === 'ended' || (room.judgeMode === 'manual' && room.hostId === viewerId && viewerId)
               ? puzzleRow.bottom : null,
           }

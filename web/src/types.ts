@@ -60,6 +60,7 @@ export interface GameState {
     id: number
     title: string
     surface: string
+    hasCover?: boolean
     bottom: string | null
   } | null
   messages: GameMessage[]

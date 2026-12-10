@@ -87,6 +87,7 @@ test('投稿审核、系统通知、账号游玩、复盘和手机好友私聊',
     await author.getByRole('button', { name: '全部标为已读' }).click()
     await author.getByRole('button', { name: '全部标为已读' }).waitFor({ state: 'hidden' })
     await author.goto(origin)
+    await author.getByRole('searchbox').fill('时刻表的最后一页')
     const card = author.getByRole('article').filter({ hasText: '时刻表的最后一页' })
     await card.getByText('用户汤面', { exact: true }).waitFor()
     await card.getByText('上传 · 午夜投稿人').waitFor()

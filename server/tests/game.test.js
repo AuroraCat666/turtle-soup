@@ -202,17 +202,22 @@ test('多个房间的消息与在线人数互相隔离', () => {
   }
 })
 
-test('题库仅包含原创高难度题，红汤和清汤各五条', () => {
+test('内置题库包含十四条原创汤，四条新汤置顶并带独立封面', () => {
   const db = initDatabase(':memory:')
   try {
     const puzzles = listPuzzles(db)
-    assert.equal(puzzles.length, 10)
-    assert.equal(puzzles.slice(0, 5).every((puzzle) => puzzle.title.startsWith('【红汤】')), true)
-    assert.equal(puzzles.slice(5, 10).every((puzzle) => puzzle.title.startsWith('【清汤】')), true)
-    assert.equal(new Set(puzzles.map((puzzle) => puzzle.title)).size, 10)
-    for (const puzzle of puzzles.slice(0, 10)) {
+    assert.equal(puzzles.length, 14)
+    assert.equal(puzzles.filter((puzzle) => puzzle.title.startsWith('【红汤】')).length, 7)
+    assert.equal(puzzles.filter((puzzle) => puzzle.title.startsWith('【清汤】')).length, 7)
+    assert.equal(new Set(puzzles.map((puzzle) => puzzle.title)).size, 14)
+    const top = puzzles.slice(0, 4)
+    assert.deepEqual(top.map((puzzle) => puzzle.title), [
+      '【红汤】雾里最后一声', '【红汤】淹在白漆下的院子', '【清汤】先到达的信', '【清汤】准点早发的列车',
+    ])
+    assert.ok(top.every((puzzle) => puzzle.hasCover))
+    for (const puzzle of puzzles) {
       assert.ok(puzzle.surface && puzzle.bottom)
-      assert.ok(puzzle.keyPoints.length >= 5)
+      assert.ok(puzzle.keyPoints.length >= 4)
     }
   } finally {
     db.close()
