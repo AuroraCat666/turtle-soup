@@ -46,12 +46,12 @@ export function SubmissionPage() {
   }
 
   return <><SiteHeader /><main className={styles.layout}>
-    <h1>汤面投稿</h1>
+    <header className="ef-head"><h1>汤面投稿<small>Submissions</small></h1></header>
     {error && <p role="alert" className={styles.error}>{error}</p>}
     {notice && <p role="status">{notice}</p>}
     <div className={styles.columns}>
       <section className={styles.card}>
-        <h2>我的投稿</h2>
+        <h2 className="ef-bar-title">我的投稿</h2>
         {!submissions.length && <p className={styles.muted}>暂无投稿记录。</p>}
         <ul className={styles.list}>{submissions.map((submission) => <li className={styles.row} key={submission.id}>
           <div><strong>{submission.title}</strong><br /><small>{formatDateTime(new Date(submission.createdAt).toISOString())}</small>
@@ -61,7 +61,7 @@ export function SubmissionPage() {
         </li>)}</ul>
       </section>
       <section className={styles.card}>
-        <h2>提交新汤面</h2>
+        <h2 className="ef-bar-title">提交新汤面</h2>
         <form className={styles.form} onSubmit={submit}>
           <label>标题<input name="title" className={styles.input} maxLength={80} required /></label>
           <label>汤面<textarea name="surface" className={styles.input} rows={4} maxLength={600} required /></label>

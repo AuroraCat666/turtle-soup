@@ -15,7 +15,7 @@ import { LobbyPage } from './components/LobbyPage'
 import { PlayerApp } from './components/PlayerApp'
 
 export function App() {
-  return <PlayerProvider><Routes /><InviteNotices /></PlayerProvider>
+  return <PlayerProvider><div className="ef ef-contours"><Routes /><InviteNotices /></div></PlayerProvider>
 }
 
 function Routes() {

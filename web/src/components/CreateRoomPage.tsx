@@ -68,7 +68,7 @@ export function CreateRoomPage({ puzzleId }: { puzzleId: number }) {
 
   return (
     <div className={styles.page}>
-      <SiteHeader section="create" />
+      <SiteHeader />
       <main className={styles.innerMain}>
         <div className={styles.backRow}>
           <a href="/" className={styles.backLink}>
@@ -98,7 +98,7 @@ export function CreateRoomPage({ puzzleId }: { puzzleId: number }) {
             <section className={styles.previewPanel} aria-labelledby="create-title">
               <img className={styles.previewCover} src={storyArtwork(puzzle)} alt="" />
               <div className={styles.previewMeta}>
-                <span>本局汤面</span>
+                <span className="ef-tag">No.{String(puzzle.id).padStart(3, '0')}</span>
                 {puzzle.activeRooms > 0 ? <span>{puzzle.activeRooms} 桌正在进行</span> : null}
               </div>
               <h1 id="create-title" className={styles.previewTitle}>
@@ -118,7 +118,7 @@ export function CreateRoomPage({ puzzleId }: { puzzleId: number }) {
             </section>
 
             <section className={styles.formPanel} aria-labelledby="room-form-title">
-              <p className={styles.kicker}>新建房间</p>
+              <p className="ef-eyebrow slash">Create room</p>
               <h2 id="room-form-title" className={styles.formTitle}>
                 设置你的房间
               </h2>
@@ -167,7 +167,7 @@ export function CreateRoomPage({ puzzleId }: { puzzleId: number }) {
         )}
       </main>
       <footer className={styles.footer}>
-        <span>海龟汤 · 局域网推理房间</span>
+        <span>海龟汤 · 推理档案室</span>
         <span>创建后可在房间顶部看到房间码</span>
       </footer>
     </div>

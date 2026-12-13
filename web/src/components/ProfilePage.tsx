@@ -68,18 +68,22 @@ export function ProfilePage({ username }: { username: string }) {
     {error && <p role="alert" className={styles.error}>{error}</p>}
     {note && <p role="status">{note}</p>}
     {!profile ? !error && <p role="status">正在读取主页…</p> : <>
-      <header className={styles.profileHero} style={{ backgroundImage: `linear-gradient(0deg,#101714 0%,#10171442 100%),url(${profile.hasBackground ? image('background') : readingRoom})` }}>
-        {profile.hasAvatar ? <img className={styles.avatar} src={image('avatar')} alt="" /> : <span className={styles.avatar} aria-hidden="true">{[...profile.name][0]}</span>}
-        <h1>{profile.name}</h1><p>@{profile.username}</p>
-        <dl className={styles.counters}>
-          <div><dt>参与局数</dt><dd>{profile.stats.games}</dd></div>
-          <div><dt>已结束</dt><dd>{profile.stats.completed}</dd></div>
-          <div><dt>主持局数</dt><dd>{profile.stats.hosted}</dd></div>
-        </dl>
+      <header className={styles.profileHero}>
+        <figure className="ef-frame"><div className="window"><img src={profile.hasBackground ? image('background') : readingRoom} alt="" /></div></figure>
+        <div className={styles.identity}>
+          <p className="ef-eyebrow slash">Profile</p>
+          {profile.hasAvatar ? <img className={styles.avatar} src={image('avatar')} alt="" /> : <span className={styles.avatar} aria-hidden="true">{[...profile.name][0]}</span>}
+          <h1>{profile.name}</h1><p>@{profile.username}</p>
+          <dl className={styles.counters}>
+            <div><dt>参与局数</dt><dd>{profile.stats.games}</dd></div>
+            <div><dt>已结束</dt><dd>{profile.stats.completed}</dd></div>
+            <div><dt>主持局数</dt><dd>{profile.stats.hosted}</dd></div>
+          </dl>
+        </div>
       </header>
       <div className={styles.columns}>
         <section className={styles.card}>
-          <h2>玩过的汤</h2>
+          <h2 className="ef-bar-title">玩过的汤</h2>
           {!profile.played.length && <p className={styles.muted}>暂时没有对局记录。</p>}
           <ul className={styles.list}>{profile.played.map((puzzle) => <li className={styles.row} key={puzzle.id}>
             <span>{puzzle.title}</span><small>{puzzle.games} 局</small>
@@ -87,7 +91,7 @@ export function ProfilePage({ username }: { username: string }) {
           {own && <a href="/account">查看收藏和对局记录 ↗</a>}
         </section>
         {own && <section className={styles.card}>
-          <h2>编辑主页</h2>
+          <h2 className="ef-bar-title">编辑主页</h2>
           <form className={styles.form} onSubmit={update}>
             <label>显示昵称<input className={styles.input} name="name" defaultValue={profile.name} maxLength={16} required /></label>
             <label>用户名<input className={styles.input} name="username" defaultValue={profile.username} pattern="[A-Za-z0-9_]{3,24}" required /></label>

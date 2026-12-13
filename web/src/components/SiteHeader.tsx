@@ -1,27 +1,34 @@
+import { useLayoutEffect, useRef } from 'react'
 import { accountLink, usePlayer } from '../playerSession'
 import { NoticeLink } from './SystemNotices'
-import styles from './SiteHeader.module.css'
+import { wireTheme } from '../endfield/fx.js'
 
-export function SiteHeader({ section }: { section?: 'join' | 'create' | 'account' }) {
-  const { session } = usePlayer()
-  const account = session?.account
-  return (
-    <header className={styles.header}>
-      <div className={styles.inner}>
-        <a href="/" className={styles.brand} aria-label="海龟汤推理大厅">
-          <span className={styles.brandMark} aria-hidden="true"><i /></span>
-          <span>海龟汤<small>推理档案室</small></span>
-        </a>
-        <nav className={styles.nav} aria-label="主导航">
-          <a href="/" aria-current={window.location.pathname === '/' ? 'page' : undefined}>推理大厅</a>
-          <a href="/friends" aria-current={window.location.pathname === '/friends' ? 'page' : undefined}>好友</a>
-          <a href="/join" aria-current={section === 'join' ? 'page' : undefined}>加入房间</a>
+export function ThemeToggle() {
+  const button = useRef<HTMLButtonElement>(null)
+  useLayoutEffect(() => {
+    if (button.current) return wireTheme(button.current)
+  }, [])
+  return <button type="button" className="ef-btn small" ref={button}
+    data-theme-toggle aria-label="深色模式">切换深浅</button>
+}
+
+export function SiteHeader() {
+  const account = usePlayer().session?.account
+  const path = location.pathname
+  return <>
+      <div className="ef-tri ef-in-sweep" aria-hidden="true"><i /><i /><i /></div>
+      <header className="ef-cmdbar">
+        <a className="brand" href="/" aria-label="海龟汤推理大厅"><span className="seal" aria-hidden="true">T</span>海龟汤</a>
+        <nav aria-label="主导航">
+          <a href="/" aria-current={path === '/' ? 'page' : undefined}>推理大厅<small>Lobby</small></a>
+          <a href="/friends" aria-current={path === '/friends' ? 'page' : undefined}>好友<small>Friends</small></a>
+          <a href="/join" aria-current={path === '/join' ? 'page' : undefined}>加入房间<small>Join</small></a>
           {account && <NoticeLink />}
         </nav>
-        <a href={section === 'account' ? '/account' : accountLink()} className={styles.account}>
-          {account ? <><span aria-hidden="true">{Array.from(account.name)[0]}</span><b>我的档案</b></> : '登录 / 注册'}
-        </a>
-      </div>
-    </header>
-  )
+        <div className="util">
+          <ThemeToggle />
+          <a href={path === '/account' ? '/account' : accountLink()}>{account ? '我的档案' : '登录 / 注册'}</a>
+        </div>
+      </header>
+  </>
 }

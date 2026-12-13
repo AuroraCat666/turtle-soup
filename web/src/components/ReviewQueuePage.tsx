@@ -1,3 +1,4 @@
+import { SiteHeader } from './SiteHeader'
 import { useEffect, useState, type FormEvent } from 'react'
 import { ApiError, apiGet, apiPut, errorMessage } from '../api'
 import type { PuzzleSubmission } from '../types'
@@ -62,19 +63,19 @@ export function ReviewQueuePage() {
     } catch (failure) { setError(errorMessage(failure)) }
     finally { setBusy(false) }
   }
-  return <main className={styles.layout}>
+  return <><SiteHeader /><main className={styles.layout}>
     <p><a href="/admin">← 管理后台</a></p>
-    <h1>投稿审核</h1>
+    <header className="ef-head"><h1>投稿审核<small>Review</small></h1></header>
     <nav className={styles.actions} aria-label="审核状态">
       {(Object.keys(reviewLabels) as Filter[]).map((item) => <button type="button" key={item}
-        aria-pressed={item === status} className={status === item ? styles.primary : styles.button}
+        aria-pressed={item === status} className="ef-chip"
         onClick={() => { setOffset(0); setStatus(item) }}>{reviewLabels[item]}</button>)}
     </nav>
     {notice && <p role="status">{notice}</p>}
     {error && <p className={styles.error} role="alert">{error} {unauthorized && <a href="/admin">前往登录</a>}</p>}
     {loading ? <p role="status">正在载入投稿…</p> : rows.length ? rows.map((row) => (
       <article className={styles.card} key={row.id}>
-        <h2>{row.title}</h2>
+        <h2 className="ef-bar-title">{row.title}</h2>
         <p className={styles.muted}>{row.name} · @{row.username}</p>
         <p>{row.surface}</p>
         <details><summary>汤底、关键点与封面</summary>
@@ -90,5 +91,5 @@ export function ReviewQueuePage() {
       <button className={styles.button} disabled={offset === 0 || loading} onClick={() => setOffset(offset - 25)}>上一页</button>
       <button className={styles.button} disabled={!more || loading} onClick={() => setOffset(offset + 25)}>下一页</button>
     </div>}
-  </main>
+  </main></>
 }

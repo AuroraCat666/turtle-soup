@@ -51,7 +51,7 @@ export function JoinRoomPage() {
 
   return (
     <div className={styles.page}>
-      <SiteHeader section="join" />
+      <SiteHeader />
       <main className={styles.joinMain}>
         <div className={styles.backRow}>
           <a href="/" className={styles.backLink}>
@@ -63,14 +63,14 @@ export function JoinRoomPage() {
 
         <div className={styles.joinGrid}>
           <section className={styles.joinEntry} aria-labelledby="join-title">
-            <p className={styles.eyebrow}>已有房间</p>
+            <p className="ef-eyebrow slash">Join room</p>
             <h1 id="join-title" className={styles.joinTitle}>
               输入房间码，
               <br />
               <span className={styles.heroQuiet}>进入同一桌。</span>
             </h1>
             <p className={styles.joinLead}>
-              输入朋友发来的房间码，或者在右侧选择正在进行的房间。
+              输入朋友发来的房间码，或选择正在进行的房间。
             </p>
             <form className={styles.codeForm} onSubmit={joinRoom}>
               <label className={styles.fieldLabel} htmlFor="room-code">
@@ -108,7 +108,7 @@ export function JoinRoomPage() {
           <section className={styles.roomsPanel} aria-labelledby="active-rooms-title">
             <div className={styles.roomsHeader}>
               <div>
-                <p className={styles.kicker}>大厅</p>
+                <p className="ef-eyebrow slash">Live rooms</p>
                 <h2 id="active-rooms-title">正在进行的房间</h2>
               </div>
               <span>{data ? `${data.rooms.length} 桌` : '—'}</span>
@@ -142,7 +142,7 @@ export function JoinRoomPage() {
         </div>
       </main>
       <footer className={styles.footer}>
-        <span>海龟汤 · 局域网推理房间</span>
+        <span>海龟汤 · 推理档案室</span>
         <span>房间码由六位字母与数字组成</span>
       </footer>
     </div>

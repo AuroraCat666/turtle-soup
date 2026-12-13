@@ -1,3 +1,4 @@
+import { ThemeToggle } from './SiteHeader'
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { ApiError, apiDelete, apiGet, apiPost, apiPut, errorMessage } from '../api'
 import { coverUrl } from '../media'
@@ -278,18 +279,10 @@ export function AdminPage() {
   if (!authenticated) {
     return (
       <div className={styles.loginPage}>
-        <header className={styles.loginHeader}>
-          <a href="/" className={styles.brandLine}>
-            <span className={styles.brandMark}>汤</span>
-            <span>海龟汤</span>
-          </a>
-          <a href="/" className={styles.textLink}>
-            返回大厅
-          </a>
-        </header>
+        <header className="ef-cmdbar"><a className="brand" href="/"><span className="seal">T</span>海龟汤</a><div className="util"><ThemeToggle /><a href="/">返回大厅</a></div></header>
         <main className={styles.loginMain}>
           <section className={styles.loginPanel} aria-labelledby="admin-login-title">
-            <div className={styles.kicker}>房间管理</div>
+            <div className="ef-eyebrow slash">Administration</div>
             <h1 id="admin-login-title" className={styles.loginTitle}>
               管理端登录
             </h1>
@@ -329,30 +322,20 @@ export function AdminPage() {
 
   return (
     <div className={styles.page}>
-      <header className={styles.header}>
-        <div className={styles.headerInner}>
-          <a href="/" className={styles.brandLine}>
-            <span className={styles.brandMark}>汤</span>
-            <span>海龟汤</span>
-            <span className={styles.headerDivider}>/</span>
-            <span className={styles.headerSection}>管理端</span>
-          </a>
-          <div className={styles.headerActions}>
-            <a href="/admin/submissions" className={styles.textLink}>投稿审核</a>
-            <a href="/" className={styles.textLink}>
-              返回大厅
-            </a>
-            <button type="button" className={styles.secondaryButton} onClick={() => void handleLogout()}>
-              退出登录
-            </button>
-          </div>
-        </div>
+      <header className="ef-cmdbar">
+        <a href="/" className="brand"><span className="seal">T</span>海龟汤</a>
+        <nav aria-label="管理导航">
+          <a href="/admin" aria-current="page">管理端<small>Admin</small></a>
+          <a href="/admin/submissions">投稿审核<small>Review</small></a>
+          <a href="/">返回大厅<small>Lobby</small></a>
+        </nav>
+        <div className="util"><ThemeToggle /><button type="button" className="ef-btn small" onClick={() => void handleLogout()}>退出登录</button></div>
       </header>
 
       <main className={styles.main}>
         <div className={styles.pageHeading}>
           <div>
-            <div className={styles.kicker}>房间管理</div>
+            <div className="ef-eyebrow slash">Administration</div>
             <h1 className={styles.pageTitle}>大厅与内容</h1>
           </div>
           <button type="button" className={styles.primaryButton} onClick={openCreateForm}>
@@ -427,7 +410,7 @@ export function AdminPage() {
         {formOpen ? (
           <section className={styles.editor} aria-labelledby="editor-title">
             <div className={styles.sectionHeading}>
-              <h2 id="editor-title">{editingId === null ? '新增汤面' : '编辑汤面'}</h2>
+              <h2 id="editor-title" className="ef-bar-title">{editingId === null ? '新增汤面' : '编辑汤面'}</h2>
               <button
                 type="button"
                 className={styles.textButton}
@@ -493,7 +476,7 @@ export function AdminPage() {
 
         {tab === 'users' ? (
           <section className={styles.listSection} aria-label="用户管理">
-            <div className={styles.sectionHeading}><h2>用户管理</h2></div>
+            <div className={styles.sectionHeading}><h2 className="ef-bar-title">用户管理</h2></div>
             <form className={styles.formActions} onSubmit={(event) => { event.preventDefault(); void loadUsers() }}>
               <input aria-label="搜索账号" className={styles.textInput} value={userSearch} onChange={(event) => setUserSearch(event.target.value)} placeholder="用户名或昵称" />
               <button className={styles.secondaryButton}>搜索</button>
@@ -509,7 +492,7 @@ export function AdminPage() {
         ) : tab === 'rooms' ? (
           <section className={styles.listSection} aria-labelledby="rooms-title">
             <div className={styles.sectionHeading}>
-              <h2 id="rooms-title">房间记录</h2>
+              <h2 id="rooms-title" className="ef-bar-title">房间记录</h2>
               <span>按创建时间倒序，最多显示最近 100 个房间</span>
             </div>
             {overview && overview.rooms.length ? (
@@ -564,7 +547,7 @@ export function AdminPage() {
         ) : tab === 'puzzles' ? (
           <section className={styles.listSection} aria-labelledby="library-title">
             <div className={styles.sectionHeading}>
-              <h2 id="library-title">汤库</h2>
+              <h2 id="library-title" className="ef-bar-title">汤库</h2>
               <span>被房间引用的汤面不能删除</span>
             </div>
             {overview && overview.puzzles.length ? (
@@ -610,7 +593,7 @@ export function AdminPage() {
         ) : (
           <section className={styles.listSection} aria-labelledby="logs-title">
             <div className={styles.sectionHeading}>
-              <h2 id="logs-title">裁判调用日志</h2>
+              <h2 id="logs-title" className="ef-bar-title">裁判调用日志</h2>
               <button type="button" className={styles.textButton} onClick={() => void loadLogs()}>
                 刷新
               </button>

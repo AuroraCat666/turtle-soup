@@ -86,6 +86,7 @@ export function wireReadouts(root = document) {
 // To avoid a flash of the wrong theme, also set data-theme from storage in a
 // tiny script in <head> before the stylesheet paints.
 export function wireTheme(root = document, { reveal = true } = {}) {
+  const controller = new AbortController();
   const html = document.documentElement;
   const system = matchMedia('(prefers-color-scheme: dark)');
   try {
@@ -93,7 +94,7 @@ export function wireTheme(root = document, { reveal = true } = {}) {
     if (saved === 'light' || saved === 'dark') html.dataset.theme = saved;
   } catch {}
   const isDark = () => (html.dataset.theme ? html.dataset.theme === 'dark' : system.matches);
-  const buttons = [...root.querySelectorAll('[data-theme-toggle]')];
+  const buttons = root.matches?.('[data-theme-toggle]') ? [root] : [...root.querySelectorAll('[data-theme-toggle]')];
   const sync = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(isDark())));
   const flip = () => {
     html.dataset.theme = isDark() ? 'light' : 'dark';
@@ -118,10 +119,11 @@ export function wireTheme(root = document, { reveal = true } = {}) {
         ),
       );
       t.finished.finally(() => html.classList.remove('ef-theming'));
-    }),
+    }, { signal: controller.signal }),
   );
-  system.addEventListener('change', sync);
+  system.addEventListener('change', sync, { signal: controller.signal });
   sync();
+  return () => controller.abort();
 }
 
 // Pointer parallax: sets --mx / --my (-0.5…0.5) on the element as the pointer moves over it.

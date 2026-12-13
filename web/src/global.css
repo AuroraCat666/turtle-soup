@@ -1,33 +1,37 @@
+@font-face {
+  font-family: Saira;
+  src: url('/fonts/Saira.ttf') format('truetype');
+  font-weight: 100 900;
+  font-stretch: 50% 125%;
+  font-display: swap;
+}
 
 :root {
   color-scheme: light;
-  --bg: #f4efe4;
-  --bg-deep: #eee6d7;
-  --surface: #fffbf3;
-  --surface-strong: #f8f2e6;
-  --surface-soft: #efe7d8;
-  --surface-hover: #eae4d6;
-  --line: #d8cfbd;
-  --line-strong: #a59b87;
-  --text: #272b24;
-  --text-secondary: #383b32;
-  --muted: #575b50;
-  --muted-light: #747764;
-  --accent: #285041;
-  --accent-strong: #1d4033;
-  --accent-soft: #e0e9dc;
-  --ink: #fffbf3;
-  --danger: #883d31;
-  --danger-soft: #f6e6df;
-  --danger-line: #c99b8c;
-  --glass-highlight: transparent;
-  --glass-shadow: 0 18px 58px #46382728;
+  --bg: var(--ef-paper);
+  --bg-deep: var(--ef-paper);
+  --surface: var(--ef-panel);
+  --surface-strong: var(--ef-panel);
+  --surface-soft: var(--ef-chip);
+  --surface-hover: var(--ef-chip);
+  --line: var(--ef-rule);
+  --line-strong: var(--ef-ink-2);
+  --text: var(--ef-ink);
+  --text-secondary: var(--ef-ink);
+  --muted: var(--ef-ink-2);
+  --muted-light: var(--ef-ink-2);
+  --accent: var(--ef-ink);
+  --accent-strong: var(--ef-ink);
+  --accent-soft: var(--ef-chip);
+  --ink: var(--ef-panel);
+  --danger: var(--ef-danger);
+  --danger-soft: var(--ef-chip);
+  --danger-line: var(--ef-danger);
+  --ef-font-ui: Saira, var(--font-sans);
+  --ef-font-text: var(--font-sans);
   --font-sans: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
-  --font-display: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
-  --font-mono: "Cascadia Mono", Consolas, monospace;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --font-display: var(--ef-font-ui);
+  --font-mono: var(--ef-font-ui);
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -41,16 +45,47 @@
 }
 * { box-sizing: border-box; }
 html { min-width: 320px; background: var(--bg); scroll-behavior: smooth; }
-body { min-width: 320px; margin: 0; color: var(--text); font: 15px/1.72 var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { min-width: 320px; margin: 0; color: var(--text); font: 15px/1.72 var(--ef-font-ui); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 button, input, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
 input, textarea, select { accent-color: var(--accent); }
 a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; text-underline-offset: 4px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 17%, transparent); }
 ::selection { color: var(--ink); background: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+:root[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { color-scheme: dark; }
+}
+.ef { isolation: isolate; display: flow-root; }
+.ef .ef-frame .window > img { object-fit: cover; object-position: center; }
+.ef .ef-cmdbar { justify-content: space-between; }
+.ef .ef-cmdbar .util a { display: flex; align-items: center; min-height: 44px; }
+.ef :is(.ef-btn, .ef-chip) { min-height: 44px; justify-content: center; }
+.ef .ef-eyebrow { margin: 0 0 .35rem; }
+.ef .ef-bar-title { overflow-wrap: anywhere; }
+.ef :is(input, textarea, select) { border-radius: 0; min-width: 0; }
+.ef :is(input, textarea, select):focus-visible { outline: 0; border-bottom-color: var(--ef-trace); box-shadow: inset 0 -1px var(--ef-trace); }
+.ef input[type="file"] { max-width: 100%; }
+.ef input[type="file"]::file-selector-button { border: none; padding: .7em 1.2em; color: var(--ef-ink); background: var(--ef-chip); cursor: pointer; }
+.ef :is(input[type="checkbox"], input[type="radio"]):focus-visible { outline: 2px solid currentColor; }
+.ef .ef-panel { padding: clamp(1.15rem, 3vw, 2rem); }
+.ef .ef-head { margin-bottom: .75rem; }
+.ef .ef-head h1 { flex-wrap: wrap; }
+.ef .ef-head small { font-size: .75rem; }
+@media (max-width: 899px) {
+  .ef .ef-cmdbar nav { order: 3; width: 100%; }
+  .ef .ef-cmdbar nav a { flex: 1 0 auto; padding-inline: .45rem; }
+}
+@media (max-width: 719px) {
+  .ef .ef-cmdbar { gap: 0 .5rem; }
+  .ef .ef-cmdbar .util { gap: .6rem; }
+  .ef .ef-cmdbar nav a { font-size: .85rem; }
+  .ef .ef-cmdbar nav a:has(.count) { padding-right: 1.5rem; }
+  .ef .ef-frame .ef-plate { left: 0; }
+  .ef input:not([type="checkbox"]), .ef textarea, .ef select { font-size: 16px; }
 }

@@ -24,9 +24,9 @@ export function PuzzlePreviewPage({ id }: { id: number }) {
       <div className={styles.backRow}><a href="/#story-title">← 返回汤面库</a><span className={styles.routeNote}>故事预览</span></div>
       {error ? <p className={styles.errorState} role="alert">{error}</p> : !puzzle ? <p role="status">正在载入汤面…</p> :
         <article className={styles.previewGrid}>
-          <img className={styles.previewCover} src={storyArtwork(puzzle)} alt="" />
+          <figure className="ef-frame"><div className="window"><img src={storyArtwork(puzzle)} alt="" /></div><figcaption className="ef-plate">No.{String(puzzle.id).padStart(3, '0')}</figcaption></figure>
           <div className={styles.previewPanel}>
-          {storyGenre(puzzle.title) && <p className={styles.kicker}>{storyGenre(puzzle.title)}</p>}
+          <p className="ef-eyebrow slash">Case file {storyGenre(puzzle.title)}</p>
           <PuzzleCredit source={puzzle.source} uploader={puzzle.uploader} played={puzzle.played} />
           <h1 className={styles.previewTitle}>{puzzle.title}</h1>
           <p className={styles.previewSurface}>{puzzle.surface}</p>

@@ -3,18 +3,9 @@ import { apiGet, apiPut, errorMessage } from '../api'
 import { readingRoom, storyArtwork, storyGenre } from '../storyArtwork'
 import { accountLink, usePlayer } from '../playerSession'
 import type { LobbyData, LobbyPuzzle, PlayerLibrary } from '../types'
-import { NoticeLink } from './SystemNotices'
-import { wireTheme } from '../endfield/fx.js'
-import '../endfield/endfield.css'
-import './LobbyHome.css'
+import { SiteHeader } from './SiteHeader'
 
 const recordNumber = (id: number) => String(id).padStart(3, '0')
-
-function setupTheme(header: HTMLElement | null) {
-  if (!header || header.dataset.wired) return
-  wireTheme(header)
-  header.dataset.wired = 'true'
-}
 
 const PAGE_SIZE = 12
 type Filter = 'all' | '红汤' | '清汤' | 'saved'
@@ -98,21 +89,8 @@ export function LobbyPage() {
 
   const latest = data?.puzzles.slice(0, 8) || []
   return (
-    <div className="ef ef-contours lobby">
-      <div className="ef-tri ef-in-sweep" aria-hidden="true"><i /><i /><i /></div>
-      <header className="ef-cmdbar" ref={setupTheme}>
-        <a className="brand" href="/" aria-label="海龟汤推理大厅"><span className="seal" aria-hidden="true">T</span>海龟汤</a>
-        <nav aria-label="主导航">
-          <a href="/" aria-current="page">推理大厅<small>Lobby</small></a>
-          <a href="/friends">好友<small>Friends</small></a>
-          <a href="/join">加入房间<small>Join</small></a>
-          {account && <NoticeLink archive />}
-        </nav>
-        <div className="util">
-          <button type="button" className="ef-btn small" data-theme-toggle aria-label="深色模式">切换深浅</button>
-          <a href={accountLink()}>{account ? '我的档案' : '登录 / 注册'}</a>
-        </div>
-      </header>
+    <div className="lobby">
+      <SiteHeader />
       <main>
         <section className="hero" aria-labelledby="lobby-title">
           <p className="meta ef-field">

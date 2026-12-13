@@ -6,7 +6,7 @@ import type { NoticePageData, SystemNotice } from '../types'
 import { SiteHeader } from './SiteHeader'
 import styles from './SocialPanel.module.css'
 
-export function NoticeLink({ archive = false }: { archive?: boolean }) {
+export function NoticeLink({ compact = false }: { compact?: boolean }) {
   const account = usePlayer().session?.account
   const [unread, setUnread] = useState(0)
   useEffect(() => {
@@ -20,7 +20,7 @@ export function NoticeLink({ archive = false }: { archive?: boolean }) {
     return () => { mounted = false; window.clearInterval(timer) }
   }, [account?.id])
   if (!account) return null
-  return <a href="/inbox" aria-current={location.pathname === '/inbox' ? 'page' : undefined}>系统消息{archive && <small>Inbox</small>}{unread > 0 && <span className={archive ? 'count' : styles.noticeCount} aria-label={unread + ' 条未读'}>{unread}</span>}</a>
+  return <a href="/inbox" aria-current={location.pathname === '/inbox' ? 'page' : undefined}>系统消息{!compact && <small>Inbox</small>}{unread > 0 && <span className={compact ? 'ef-tag' : 'count'} aria-label={unread + ' 条未读'}>{unread}</span>}</a>
 }
 
 export function SystemNoticePage() {
@@ -50,7 +50,7 @@ export function SystemNoticePage() {
     } catch (failure) { setError(errorMessage(failure)) }
   }
   return <><SiteHeader /><main className={styles.layout}>
-    <h1>系统消息</h1>
+    <header className="ef-head"><h1>系统消息<small>Inbox</small></h1></header>
     {error && <p className={styles.error} role="alert">{error}</p>}
     <section className={styles.card}>
       <button className={styles.button} disabled={loading} onClick={() => void load()}>刷新</button>

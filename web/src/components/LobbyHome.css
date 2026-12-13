@@ -69,25 +69,11 @@
     margin: 0 calc(var(--ef-pad) + 1rem) 2.25rem var(--ef-pad);
   }
 }
-@font-face {
-  font-family: Saira;
-  src: url('/fonts/Saira.ttf') format('truetype');
-  font-weight: 100 900;
-  font-stretch: 50% 125%;
-  font-display: swap;
-}
 .lobby {
-  isolation: isolate;
-  --ef-font-ui: Saira, var(--font-sans);
-  --ef-font-text: var(--font-sans);
   --ef-wordmark: clamp(3rem, 9.1vw, 10rem);
 }
 .lobby .ef-plate { overflow-wrap: anywhere; }
 .lobby .hollow { animation-delay: 140ms; }
-.lobby .ef-frame .window > img { object-fit: cover; object-position: center; }
-.lobby .ef-cmdbar { justify-content: space-between; }
-.lobby .ef-cmdbar .util a { display: flex; align-items: center; min-height: 44px; }
-.lobby :is(.ef-btn, .ef-chip) { min-height: 44px; justify-content: center; }
 .lobby .tools, .lobby .pager, .lobby article {
   display: flex;
   align-items: center;
@@ -96,7 +82,6 @@
 .lobby .tools { flex-wrap: wrap; margin-bottom: 1.5rem; }
 .lobby .ef-search { flex: 1; min-width: 12rem; }
 .lobby .ef-search input:focus { box-shadow: none; }
-.lobby .ef-eyebrow { margin: 0 0 .35rem; }
 .lobby .ef-bar-title { scroll-margin-top: 3rem; }
 .lobby .ef-records article a.ef-record { flex: 1; min-width: 0; align-items: center; padding-block: 1rem; }
 .lobby .ef-record img { width: clamp(7rem, 13vw, 14rem); aspect-ratio: 3/2; object-fit: cover; }
@@ -114,8 +99,6 @@
 .lobby .pager { justify-content: center; margin-top: 1.5rem; }
 @media (max-width: 899px) {
   .lobby { --ef-wordmark: min(17vw, 7rem); }
-  .lobby .ef-cmdbar nav { order: 3; width: 100%; }
-  .lobby .ef-cmdbar nav a { flex: 1 0 auto; padding-inline: .45rem; }
   .lobby .ef-search { order: 3; flex-basis: 100%; }
   .lobby .tools { justify-content: space-between; }
 }

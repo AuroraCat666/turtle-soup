@@ -172,12 +172,12 @@ export function FriendsPage() {
   }
 
   return <><SiteHeader /><main className={styles.page}>
-    <header className={styles.pageHead}><h1>好友</h1><p>{accepted.length} 位好友</p></header>
+    <header className="ef-head"><h1>好友<small>Friends</small></h1><p>{accepted.length} 位好友</p></header>
     <div className={styles.workspace} data-chat={Boolean(selectedFriend)}>
       <aside className={styles.roster} aria-label="好友列表">
         <div className={styles.filters}>
-          <button type="button" aria-pressed={tab === 'contacts'} onClick={() => setTab('contacts')}>好友</button>
-          <button type="button" aria-pressed={tab === 'requests'} onClick={() => setTab('requests')}>申请 {incoming.length > 0 && <span>{incoming.length}</span>}</button>
+          <button type="button" className="ef-chip" aria-pressed={tab === 'contacts'} onClick={() => setTab('contacts')}>好友</button>
+          <button type="button" className="ef-chip" aria-pressed={tab === 'requests'} onClick={() => setTab('requests')}>申请 {incoming.length > 0 && <span>{incoming.length}</span>}</button>
         </div>
         {error && <p className={styles.error} role="alert">{error}</p>}
         {tab === 'contacts' ? <>
@@ -212,7 +212,7 @@ export function FriendsPage() {
         {selectedFriend ? <>
           <ChatPanel key={selectedFriend.id} friend={selectedFriend} accountId={account.id} onBack={() => setSelected('')} />
           <button type="button" className={styles.remove} disabled={busy} onClick={() => respond(selectedFriend, 'remove')}>移除好友</button>
-        </> : <div className={styles.chatEmpty}><h2>私聊</h2><p>选择一位好友开始对话。</p></div>}
+        </> : <div className={styles.chatEmpty}><div className="ef-eyebrow slash">Messages</div><h2>私聊</h2><p>选择一位好友开始对话。</p></div>}
       </div>
     </div>
   </main></>

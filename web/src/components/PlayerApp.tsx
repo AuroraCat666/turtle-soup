@@ -6,7 +6,7 @@ import { accountLink, usePlayer } from '../playerSession'
 import { RoomTools } from './RoomTools'
 import { PointNotices } from './PointNotices'
 import { NoticeLink } from './SystemNotices'
-import { SiteHeader } from './SiteHeader'
+import { SiteHeader, ThemeToggle } from './SiteHeader'
 import type { Answer, GameMessage, GameState, RoomMember } from '../types'
 import styles from './PlayerApp.module.css'
 
@@ -357,7 +357,7 @@ export function PlayerApp({ roomCode }: { roomCode: string }) {
     return <div className={styles.joinPage}>
       <SiteHeader />
       <main className={styles.entryMain}><section className={styles.entryPanel}>
-        <p className={styles.entryMeta}>密码房 <code>{roomCode}</code></p>
+        <div className="ef-eyebrow slash">Private room</div><p className={styles.entryMeta}>密码房 <code>{roomCode}</code></p>
         <h1>输入房间密码</h1>
         <form className={styles.joinForm} onSubmit={unlockRoom}>
           <label>4 位数字密码<input className={styles.textInput} type="password" inputMode="numeric" pattern="[0-9]{4}" value={pin}
@@ -443,7 +443,7 @@ export function PlayerApp({ roomCode }: { roomCode: string }) {
                 if (currentTarget.getAttribute('src') !== fallback) currentTarget.src = fallback
               }} />}
             <div className={styles.caseLabel}>
-              <span>汤面</span>
+              <span className="ef-tag">{puzzle ? 'No.' + String(puzzle.id).padStart(3, '0') : '汤面'}</span>
               {ended && <span>已揭晓</span>}
               {playing && <span>{manual ? '房主裁判' : 'AI 裁判'}</span>}
             </div>
@@ -500,7 +500,8 @@ export function PlayerApp({ roomCode }: { roomCode: string }) {
 
           <RoomTools state={state} account={Boolean(session?.account)} active={Boolean(identity)} refresh={() => void loadState()} />
           <div className={styles.caseFooter}>
-            <NoticeLink />
+            <NoticeLink compact />
+            <ThemeToggle />
             <a href={accountLink()} onClick={leaveRoom}>{session?.account ? '我的档案' : '登录'}</a>
             {viewer.isHost && playing && (
               <button type="button" className={styles.quietButton} onClick={() => void endGame()} disabled={ending}>
@@ -512,7 +513,7 @@ export function PlayerApp({ roomCode }: { roomCode: string }) {
 
         <section className={styles.conversation} aria-labelledby="conversation-title">
           <div className={styles.conversationHeader}>
-            <h2 id="conversation-title">推理记录</h2>
+            <div><div className="ef-eyebrow slash">{ended ? 'Review' : 'Investigation'}</div><h2 id="conversation-title">推理记录</h2></div>
             <div className={styles.conversationMeta}>
               <span>{stats.questionCount} 个问题</span>
               {!viewer.isHost && playing && <span className={styles.mobileOnline}>{state.onlineCount} 人在线</span>}
@@ -613,7 +614,7 @@ export function PlayerApp({ roomCode }: { roomCode: string }) {
           }}>
           <div className={styles.drawer}>
             <header className={styles.drawerHeader}>
-              <h2 id="members-title">房间成员</h2>
+              <h2 className="ef-bar-title" id="members-title">房间成员</h2>
               <form method="dialog"><button className={styles.button}>关闭</button></form>
             </header>
             {memberError && <p className={styles.errorText} role="alert">{memberError}</p>}

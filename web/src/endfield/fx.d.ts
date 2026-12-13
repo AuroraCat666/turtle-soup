@@ -1,1 +1,1 @@
-export function wireTheme(root: HTMLElement): void
+export function wireTheme(root: HTMLElement): () => void

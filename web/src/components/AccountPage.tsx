@@ -64,12 +64,12 @@ export function AccountPage() {
 
   return (
     <div className={styles.page}>
-      <SiteHeader section="account" />
+      <SiteHeader />
       <main className={styles.innerMain}>
         {!session ? <div className={styles.loadingState} role="status">正在读取账号状态…</div> : account ? (
           <div className={styles.accountLayout}>
             <section className={styles.formPanel}>
-              <p className={styles.kicker}>玩家档案</p>
+              <p className="ef-eyebrow slash">Account</p>
               <h1 className={styles.formTitle}>我的档案</h1>
               <p className={styles.formLead}>@{account.username}</p>
               <p><a href={'/u/' + account.username}>个人主页与账号设置 ↗</a></p>
@@ -86,7 +86,7 @@ export function AccountPage() {
             </section>
             <div className={styles.accountLists}>
               <section className={styles.roomsPanel}>
-                <h2>收藏的汤面</h2>
+                <h2 className="ef-bar-title">收藏的汤面</h2>
                 {library && lobby ? library.favoriteIds.length ? (
                   <div className={styles.roomList}>{library.favoriteIds.map((id) => {
                     const puzzle = lobby.puzzles.find((item) => item.id === id)
@@ -95,7 +95,7 @@ export function AccountPage() {
                 ) : <p>在大厅点击星标收藏汤面。</p> : <p>正在读取收藏…</p>}
               </section>
               <section className={styles.roomsPanel}>
-                <h2>最近对局</h2>
+                <h2 className="ef-bar-title">最近对局</h2>
                 {library ? library.history.length ? (
                   <div className={styles.roomList}>{library.history.map((room) => (
                     <a className={styles.savedRow} key={room.code} href={'/room/' + room.code}>
@@ -109,8 +109,9 @@ export function AccountPage() {
           </div>
         ) : (
           <section className={styles.accountForm}>
-            <img className={styles.accountArtwork} src={readingRoom} alt="" />
+            <figure className="ef-frame"><div className="window"><img src={readingRoom} alt="" /></div><figcaption className="ef-plate">海龟汤 · 玩家档案</figcaption></figure>
             <div className={styles.formPanel}>
+              <p className="ef-eyebrow slash">{register ? 'Register' : 'Sign in'}</p>
               <h1 className={styles.formTitle}>{register ? '创建玩家账号' : '登录推理档案室'}</h1>
               <p className={styles.formLead}>在不同设备上查看收藏和参与过的房间。</p>
               <form key={String(register)} className={styles.roomForm} onSubmit={submit}>
