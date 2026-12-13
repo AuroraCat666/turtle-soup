@@ -1,0 +1,135 @@
+/* page-specific layout only; every look comes from endfield.css */
+.lobby .hero {
+  --mx: 0;
+  --my: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
+  grid-template-rows: auto 1fr auto auto;
+  column-gap: clamp(1.5rem, 4vw, 3.5rem);
+  min-height: min(34rem, calc(100dvh - 3px));
+  padding-top: 1.25rem;
+  border-bottom: 1px solid var(--ef-rule);
+  overflow: hidden;
+}
+.lobby .hero > .meta {
+  grid-column: 1;
+  margin: 0;
+  padding-inline: var(--ef-pad);
+}
+.lobby .hero > .meta > * + *::before {
+  content: '/';
+  margin-inline: 0.75em;
+  color: var(--ef-rule);
+}
+.lobby .hero .ef-wordmark {
+  grid-column: 1;
+  align-self: end;
+  margin-top: 2rem;
+  padding-left: var(--ef-pad);
+}
+.lobby .hero .copy {
+  grid-column: 1;
+  padding: 1.75rem var(--ef-pad) 2.25rem;
+}
+.lobby .hero .copy p {
+  margin: 0;
+}
+.lobby .hero .claim {
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+}
+.lobby .hero .bio {
+  max-width: 30rem;
+  margin-top: 0.9rem !important;
+  color: var(--ef-ink-2);
+}
+.lobby .hero .copy .ef-actions {
+  margin-top: 1.5rem;
+}
+.lobby .hero .ef-frame {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  margin: 0 var(--ef-pad) 2.25rem 0;
+}
+.lobby .hero .ef-ticker {
+  grid-column: 1 / -1;
+}
+.lobby .index {
+  padding: clamp(2rem, 4vw, 3rem) var(--ef-pad) 4rem;
+}
+@media (max-width: 899px) {
+  .lobby .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    min-height: 0;
+  }
+  .lobby .hero .ef-frame {
+    grid-column: 1;
+    grid-row: auto;
+    height: 18rem;
+    margin: 0 calc(var(--ef-pad) + 1rem) 2.25rem var(--ef-pad);
+  }
+}
+@font-face {
+  font-family: Saira;
+  src: url('/fonts/Saira.ttf') format('truetype');
+  font-weight: 100 900;
+  font-stretch: 50% 125%;
+  font-display: swap;
+}
+.lobby {
+  isolation: isolate;
+  --ef-font-ui: Saira, var(--font-sans);
+  --ef-font-text: var(--font-sans);
+  --ef-wordmark: clamp(3rem, 9.1vw, 10rem);
+}
+.lobby .ef-plate { overflow-wrap: anywhere; }
+.lobby .hollow { animation-delay: 140ms; }
+.lobby .ef-frame .window > img { object-fit: cover; object-position: center; }
+.lobby .ef-cmdbar { justify-content: space-between; }
+.lobby .ef-cmdbar .util a { display: flex; align-items: center; min-height: 44px; }
+.lobby :is(.ef-btn, .ef-chip) { min-height: 44px; justify-content: center; }
+.lobby .tools, .lobby .pager, .lobby article {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.lobby .tools { flex-wrap: wrap; margin-bottom: 1.5rem; }
+.lobby .ef-search { flex: 1; min-width: 12rem; }
+.lobby .ef-search input:focus { box-shadow: none; }
+.lobby .ef-eyebrow { margin: 0 0 .35rem; }
+.lobby .ef-bar-title { scroll-margin-top: 3rem; }
+.lobby .ef-records article a.ef-record { flex: 1; min-width: 0; align-items: center; padding-block: 1rem; }
+.lobby .ef-record img { width: clamp(7rem, 13vw, 14rem); aspect-ratio: 3/2; object-fit: cover; }
+.lobby .ef-record { overflow-wrap: anywhere; }
+.lobby .name h3 { margin: 0; }
+.lobby .name p {
+  margin: .4rem 0;
+  color: var(--ef-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.lobby .name .ef-field { display: flex; flex-wrap: wrap; gap: .75rem; }
+.lobby .pager { justify-content: center; margin-top: 1.5rem; }
+@media (max-width: 899px) {
+  .lobby { --ef-wordmark: min(17vw, 7rem); }
+  .lobby .ef-cmdbar nav { order: 3; width: 100%; }
+  .lobby .ef-cmdbar nav a { flex: 1 0 auto; padding-inline: .45rem; }
+  .lobby .ef-search { order: 3; flex-basis: 100%; }
+  .lobby .tools { justify-content: space-between; }
+}
+@media (max-width: 719px) {
+  .lobby .hero .ef-plate { left: 0; }
+  .lobby .ef-actions { gap: .4rem; }
+  .lobby article { position: relative; }
+  .lobby article > .ef-chip { position: absolute; top: .6rem; right: 0; }
+  .lobby .ef-records article a.ef-record {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .75rem;
+    padding-inline: 0;
+  }
+  .lobby article .ef-record img { grid-column: 1 / -1; grid-row: 2; width: 100%; aspect-ratio: 2 / 1; }
+  .lobby article .ef-record .name { grid-row: 3; }
+  .lobby article .ef-record > .ef-field:last-child { margin-right: 5.25rem; }
+}

@@ -6,7 +6,7 @@ import type { NoticePageData, SystemNotice } from '../types'
 import { SiteHeader } from './SiteHeader'
 import styles from './SocialPanel.module.css'
 
-export function NoticeLink() {
+export function NoticeLink({ archive = false }: { archive?: boolean }) {
   const account = usePlayer().session?.account
   const [unread, setUnread] = useState(0)
   useEffect(() => {
@@ -20,7 +20,7 @@ export function NoticeLink() {
     return () => { mounted = false; window.clearInterval(timer) }
   }, [account?.id])
   if (!account) return null
-  return <a href="/inbox" aria-current={location.pathname === '/inbox' ? 'page' : undefined}>系统消息{unread > 0 && <span className={styles.noticeCount} aria-label={unread + ' 条未读'}>{unread}</span>}</a>
+  return <a href="/inbox" aria-current={location.pathname === '/inbox' ? 'page' : undefined}>系统消息{archive && <small>Inbox</small>}{unread > 0 && <span className={archive ? 'count' : styles.noticeCount} aria-label={unread + ' 条未读'}>{unread}</span>}</a>
 }
 
 export function SystemNoticePage() {

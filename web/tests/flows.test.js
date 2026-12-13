@@ -52,6 +52,12 @@ test('投稿审核、系统通知、账号游玩、复盘和手机好友私聊',
       const firstCardTop = await firstCard.evaluate((card) => card.getBoundingClientRect().top)
       assert.ok(firstCardTop - toolbarBottom >= minimum, 'catalog toolbar needs clear space above cards')
     }
+    await player.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' })
+    await player.getByRole('button', { name: '深色模式' }).click()
+    assert.equal(await player.locator('html').getAttribute('data-theme'), 'dark')
+    await player.getByRole('button', { name: '清汤', exact: true }).click()
+    assert.match(await player.locator('article .ef-record').first().getAttribute('aria-label'), /^【清汤】/)
+    await player.getByRole('button', { name: '深色模式' }).click()
     await register(author, origin, 'browser_author', '午夜投稿人')
     await register(player, origin, 'browser_player', '推理搭档')
     for (const page of [author, player]) {

@@ -3,9 +3,18 @@ import { apiGet, apiPut, errorMessage } from '../api'
 import { readingRoom, storyArtwork, storyGenre } from '../storyArtwork'
 import { accountLink, usePlayer } from '../playerSession'
 import type { LobbyData, LobbyPuzzle, PlayerLibrary } from '../types'
-import { SiteHeader } from './SiteHeader'
-import { PuzzleCredit } from './PuzzleCredit'
-import styles from './LobbyPages.module.css'
+import { NoticeLink } from './SystemNotices'
+import { wireTheme } from '../endfield/fx.js'
+import '../endfield/endfield.css'
+import './LobbyHome.css'
+
+const recordNumber = (id: number) => String(id).padStart(3, '0')
+
+function setupTheme(header: HTMLElement | null) {
+  if (!header || header.dataset.wired) return
+  wireTheme(header)
+  header.dataset.wired = 'true'
+}
 
 const PAGE_SIZE = 12
 type Filter = 'all' | '红汤' | '清汤' | 'saved'
@@ -87,93 +96,128 @@ export function LobbyPage() {
     }
   }
 
+  const latest = data?.puzzles.slice(0, 8) || []
   return (
-    <div className={styles.page}>
-      <SiteHeader />
-      <main className={styles.lobbyMain}>
-        <section className={styles.hero} aria-labelledby="lobby-title">
-          <div className={styles.heroCopy}>
-            <h1 id="lobby-title" className={styles.heroTitle}>今晚，<br />解开一桩谜</h1>
-            <p className={styles.heroLead}>挑一段离奇故事，和朋友轮流提问。把回答串起来，找出汤底。</p>
-            <div className={styles.heroActions}>
-              <a href="#story-title" className={styles.primaryButton}>浏览汤面 <span aria-hidden="true">↓</span></a>
-              <a href="/join" className={styles.secondaryButton}>加入房间 <span aria-hidden="true">↗</span></a>
-            </div>
+    <div className="ef ef-contours lobby">
+      <div className="ef-tri ef-in-sweep" aria-hidden="true"><i /><i /><i /></div>
+      <header className="ef-cmdbar" ref={setupTheme}>
+        <a className="brand" href="/" aria-label="海龟汤推理大厅"><span className="seal" aria-hidden="true">T</span>海龟汤</a>
+        <nav aria-label="主导航">
+          <a href="/" aria-current="page">推理大厅<small>Lobby</small></a>
+          <a href="/friends">好友<small>Friends</small></a>
+          <a href="/join">加入房间<small>Join</small></a>
+          {account && <NoticeLink archive />}
+        </nav>
+        <div className="util">
+          <button type="button" className="ef-btn small" data-theme-toggle aria-label="深色模式">切换深浅</button>
+          <a href={accountLink()}>{account ? '我的档案' : '登录 / 注册'}</a>
+        </div>
+      </header>
+      <main>
+        <section className="hero" aria-labelledby="lobby-title">
+          <p className="meta ef-field">
+            <span>推理档案室</span>
+            {data && <><span><b>{data.puzzles.length}</b> 条汤面</span><span>开桌中 <b>{data.rooms.length}</b></span></>}
+          </p>
+          <h1 id="lobby-title" className="ef-wordmark" aria-label="海龟汤">
+            <span className="solid ef-in-drive">Turtle</span>
+            <span className="hollow ef-in-drive">Soup</span>
+          </h1>
+          <div className="copy">
+            <p className="claim"><span className="ef-marker ef-in-stroke">今晚，解开一桩谜</span></p>
+            <p className="bio ef-read">挑一段离奇故事，和朋友轮流提问。把回答串起来，找出汤底。</p>
+            <p className="ef-actions">
+              <a href="#story-title" className="ef-btn go">浏览汤面 <span className="sub" aria-hidden="true">↓</span></a>
+              <a href="/join" className="ef-btn">加入房间</a>
+            </p>
           </div>
-          <img src={readingRoom} className={styles.heroImage} alt="" width={1440} height={960} fetchPriority="high" />
+          <figure className="ef-frame">
+            <div className="window"><img src={readingRoom} alt="" fetchPriority="high" /></div>
+            <figcaption className="ef-plate">海龟汤 · 推理档案室</figcaption>
+          </figure>
+          {latest.length > 0 && <div className="ef-ticker" aria-label="最新汤面">
+            <div className="track">{[false, true].map(copy =>
+              <ul key={String(copy)} aria-hidden={copy || undefined}>
+                {latest.map(p => <li key={p.id}><a href={'/puzzle/' + p.id} tabIndex={copy ? -1 : undefined}>
+                  <b>No.{recordNumber(p.id)}</b>{p.title}
+                </a></li>)}
+              </ul>)}
+            </div>
+          </div>}
         </section>
 
-        {activeRooms.length > 0 && <section className={styles.liveShelf} aria-label="正在进行的房间">
-          <div className={styles.liveHeading}><h2>正在开桌</h2><a href="/join">全部房间 →</a></div>
-          <div className={styles.liveGrid}>{activeRooms.map((room) => (
-            <a className={styles.lobbyRoomRow} key={room.code} href={'/room/' + room.code}>
-              <span><strong>{room.name}</strong><small>{room.puzzle?.title || room.code} · {room.onlineCount} 人</small></span>
-              <span aria-hidden="true">↗</span>
+        {activeRooms.length > 0 && <section className="index" aria-label="正在进行的房间">
+          <p className="ef-eyebrow slash">Rooms</p>
+          <h2 className="ef-bar-title">正在开桌</h2>
+          <ul className="ef-records">{activeRooms.map(room => <li key={room.code}>
+            <a className="ef-record" href={'/room/' + room.code}>
+              <span className="ef-tag">{room.code}</span><span>{room.name}</span>
+              <span className="name ef-read">{room.puzzle?.title}</span><span className="ef-field">{room.onlineCount} 人</span>
             </a>
-          ))}</div>
+          </li>)}</ul>
+          <a className="ef-btn small" href="/join">全部房间</a>
         </section>}
 
-        <section className={styles.storySection} aria-labelledby="story-title">
-          <div className={styles.sectionHeading}>
-            <div><h2 id="story-title">汤面档案</h2><p>{data ? '共 ' + data.puzzles.length + ' 条汤面' : '选择本局的故事'}</p></div>
-            <div className={styles.sectionActions}>
-              {account && <a className={styles.secondaryButton} href="/submit">投稿汤面</a>}
-              <button type="button" className={styles.secondaryButton} onClick={() => {
+        <section className="index" aria-labelledby="story-title">
+          <p className="ef-eyebrow slash">Archive</p>
+          <h2 className="ef-bar-title" id="story-title">汤面档案</h2>
+          <div className="tools">
+            <div className="ef-actions" aria-label="汤面筛选">
+              {([['all', '全部'], ['红汤', '红汤'], ['清汤', '清汤']] as const).map(([key, label]) =>
+                <button className="ef-chip" type="button" key={key} aria-pressed={filter === key} onClick={() => changeFilter(key)}>{label}</button>
+              )}
+              {account ? <button className="ef-chip" type="button" aria-pressed={filter === 'saved'} onClick={() => changeFilter('saved')}>收藏</button>
+                : <a className="ef-chip" href={accountLink()}>收藏</a>}
+            </div>
+            <label className="ef-search"><input type="search" value={query} onChange={(event) => { setQuery(event.target.value); setPage(1) }} placeholder="搜索标题或内容" aria-label="搜索汤面" /></label>
+            <div className="ef-actions">
+              {account && <a className="ef-btn" href="/submit">投稿汤面</a>}
+              <button type="button" className="ef-btn go" onClick={() => {
                 const puzzle = eligible[Math.floor(Math.random() * eligible.length)]
                 if (puzzle) location.assign('/puzzle/' + puzzle.id)
-              }} disabled={!eligible.length}>随机选题 <span aria-hidden="true">↗</span></button>
+              }} disabled={!eligible.length}>随机选题</button>
             </div>
           </div>
-          <div className={styles.archiveTools}>
-            <div className={styles.filters} aria-label="汤面筛选">
-              {([['all', '全部'], ['红汤', '红汤'], ['清汤', '清汤']] as const).map(([key, label]) =>
-                <button type="button" key={key} aria-pressed={filter === key} onClick={() => changeFilter(key)}>{label}</button>,
-              )}
-              {account ? <button type="button" aria-pressed={filter === 'saved'} onClick={() => changeFilter('saved')}>收藏</button>
-                : <a href={accountLink()}>收藏</a>}
-            </div>
-            <input className={styles.storySearch} type="search" value={query} onChange={(event) => { setQuery(event.target.value); setPage(1) }} placeholder="搜索标题或内容" aria-label="搜索汤面" />
-          </div>
-          {favoriteError && <p role="alert" className={styles.formError}>{favoriteError}</p>}
-          {loading && !data ? <div className={styles.loadingState} role="status">正在载入汤面…</div>
-            : error && !data ? <div className={styles.errorState} role="alert"><p>{error}</p><button type="button" onClick={() => void load(true)} className={styles.secondaryButton}>重试</button></div>
+          {favoriteError && <p role="alert">{favoriteError}</p>}
+          {loading && !data ? <p role="status">正在载入汤面…</p>
+            : error && !data ? <div role="alert"><p>{error}</p><button type="button" onClick={() => void load(true)} className="ef-btn">重试</button></div>
             : visible.length ? <>
-              <div className={styles.storyGrid}>
-                {visible.map((puzzle) => {
-                  const genre = storyGenre(puzzle.title)
-                  return <article key={puzzle.id} className={styles.storyCard}>
-                    <div className={styles.storyArt}>
-                      <img className={styles.cardCover} src={storyArtwork(puzzle)} alt="" loading="lazy" />
-                      {genre && <span className={styles.genre} data-genre={genre}>{genre}</span>}
-                      {account ? <button type="button" className={styles.favorite} disabled={saving !== null}
-                        aria-pressed={saved.includes(puzzle.id)} aria-label={'收藏「' + puzzle.title + '」'} onClick={() => void toggleFavorite(puzzle)}>
-                        {saved.includes(puzzle.id) ? '★' : '☆'}
-                      </button> : <a className={styles.favorite} aria-label={'登录后收藏「' + puzzle.title + '」'} href={accountLink()}>☆</a>}
-                    </div>
-                    <div className={styles.storyCopy}>
-                      <PuzzleCredit source={puzzle.source} uploader={puzzle.uploader} played={data?.playedIds.includes(puzzle.id)} />
-                      <h3><a href={'/puzzle/' + puzzle.id} aria-label={puzzle.title}>{puzzle.title.replace(/^【(?:红|清)汤】/, '')}</a></h3>
-                      <p>{puzzle.surface}</p>
-                      <div className={styles.storyFoot}>
-                        <span>{puzzle.activeRooms > 0 ? puzzle.activeRooms + ' 桌进行中' : '查看汤面'}</span>
-                        <span aria-hidden="true">↗</span>
+              <ol className="ef-records">{visible.map(puzzle => (
+                <li key={puzzle.id}>
+                  <article>
+                    <a className="ef-record" href={'/puzzle/' + puzzle.id} aria-label={puzzle.title}>
+                      <span className="ef-tag">No.{recordNumber(puzzle.id)}</span>
+                      <img src={storyArtwork(puzzle)} alt="" loading="lazy" />
+                      <div className="name">
+                        <h3>{puzzle.title.replace(/^【(?:红|清)汤】/, '')}</h3>
+                        <p className="ef-read">{puzzle.surface}</p>
+                        <div className="ef-field">
+                          {storyGenre(puzzle.title)} <span>{puzzle.source === 'user' ? '用户汤面' : '系统汤面'}</span>
+                          {puzzle.uploader && <span>上传 · {puzzle.uploader.name}</span>}
+                          {data?.playedIds.includes(puzzle.id) && <span>已玩</span>}
+                        </div>
                       </div>
-                    </div>
+                      <span className="ef-field">{puzzle.activeRooms > 0 ? puzzle.activeRooms + ' 桌进行中' : '查看汤面'}</span>
+                    </a>
+                    {account ? <button className="ef-chip" type="button" disabled={saving !== null}
+                      aria-pressed={saved.includes(puzzle.id)} aria-label={'收藏「' + puzzle.title + '」'} onClick={() => void toggleFavorite(puzzle)}>
+                      {saved.includes(puzzle.id) ? '已收藏' : '收藏'}
+                    </button> : <a className="ef-chip" aria-label={'登录后收藏「' + puzzle.title + '」'} href={accountLink()}>收藏</a>}
                   </article>
-                })}
-              </div>
-              {totalPages > 1 && <nav className={styles.pager} aria-label="汤面分页">
-                <button type="button" className={styles.secondaryButton} disabled={currentPage === 1} onClick={() => pageTo(currentPage - 1)}>上一页</button>
-                <span aria-live="polite">{currentPage} / {totalPages} 页</span>
-                <button type="button" className={styles.secondaryButton} disabled={currentPage === totalPages} onClick={() => pageTo(currentPage + 1)}>下一页</button>
+                </li>
+              ))}</ol>
+              {totalPages > 1 && <nav className="ef-actions pager" aria-label="汤面分页">
+                <button type="button" className="ef-btn" disabled={currentPage === 1} onClick={() => pageTo(currentPage - 1)}>上一页</button>
+                <span className="ef-field" aria-live="polite">{currentPage} / {totalPages} 页</span>
+                <button type="button" className="ef-btn" disabled={currentPage === totalPages} onClick={() => pageTo(currentPage + 1)}>下一页</button>
               </nav>}
-            </> : <div className={styles.emptyState}>
-              <strong>{query.trim() ? '没有找到匹配的汤面' : filter === 'saved' ? '还没有收藏' : '这里还没有汤面'}</strong>
-              <button type="button" className={styles.secondaryButton} onClick={() => { setQuery(''); changeFilter('all') }}>浏览全部汤面</button>
+            </> : <div>
+              <p>{query.trim() ? '没有找到匹配的汤面' : filter === 'saved' ? '还没有收藏' : '这里还没有汤面'}</p>
+              <button type="button" className="ef-btn" onClick={() => { setQuery(''); changeFilter('all') }}>浏览全部汤面</button>
             </div>}
         </section>
       </main>
-      <footer className={styles.footer}><span>海龟汤 · 推理档案室</span><a href="/admin">管理端</a></footer>
+      <footer className="ef-cmdbar"><span className="brand">海龟汤 · 推理档案室</span><div className="util"><a href="/admin">管理端</a></div></footer>
     </div>
   )
 }
