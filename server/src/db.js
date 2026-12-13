@@ -4,6 +4,7 @@ import Database from 'better-sqlite3'
 import { ADVANCED_PUZZLES } from './advancedPuzzles.js'
 import { ARCHIVE_PUZZLES } from './archivePuzzles.js'
 import { CURATED_PUZZLES } from './curatedPuzzles.js'
+import { ECHO_PUZZLES } from './echoPuzzles.js'
 import { migrateFeatures } from './featureSchema.js'
 import { RESEARCH_PUZZLES } from './researchPuzzles.js'
 import { SAMPLE_PUZZLES } from './samplePuzzles.js'
@@ -187,6 +188,7 @@ export function seedIllustratedPuzzleCatalog(db) {
   seedIllustratedPuzzles('research-mysteries-v1', RESEARCH_PUZZLES, 2)
   seedIllustratedPuzzles('archive-mysteries-v1', ARCHIVE_PUZZLES, 3)
   seedIllustratedPuzzles('curated-mysteries-v1', CURATED_PUZZLES, 4)
+  seedIllustratedPuzzles('echo-mysteries-v1', ECHO_PUZZLES, 5)
 }
 
 export function initDatabase(dbPath) {
