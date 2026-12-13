@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto'
+import sharp from 'sharp'
 import { GameError } from './game.js'
 
 export function imageValue(value) {
@@ -21,4 +23,42 @@ export function sendImage(res, dataUrl) {
   if (!dataUrl) return res.sendStatus(404)
   const separator = dataUrl.indexOf(',')
   res.type(dataUrl.slice(5, dataUrl.indexOf(';'))).send(Buffer.from(dataUrl.slice(separator + 1), 'base64'))
+}
+// Keep only bounded, reusable derivatives. The database remains the source of truth.
+const variants = new Map()
+const pending = new Map()
+const budget = 16 * 1024 * 1024
+let bytes = 0
+
+async function resizeCover(key, dataUrl, small) {
+  const source = Buffer.from(dataUrl.slice(dataUrl.indexOf(',') + 1), 'base64')
+  const result = await sharp(source, { limitInputPixels: 12_000_000 })
+    .rotate().resize({ width: small ? 448 : 1024, withoutEnlargement: true })
+    .webp({ quality: small ? 68 : 81 }).toBuffer()
+  if (result.length >= source.length) return null
+  while (bytes + result.length > budget && variants.size) {
+    const oldest = variants.keys().next().value
+    bytes -= variants.get(oldest).length
+    variants.delete(oldest)
+  }
+  variants.set(key, result)
+  bytes += result.length
+  return result
+}
+
+export async function sendCover(res, dataUrl, size) {
+  if (!dataUrl || (size !== 'small' && size !== 'large')) return sendImage(res, dataUrl)
+  res.setHeader('Cache-Control', 'public, max-age=300, stale-while-revalidate=3600')
+  const key = size + createHash('sha256').update(dataUrl).digest('hex')
+  let result = variants.get(key)
+  if (!result) {
+    if (!pending.has(key)) {
+      if (pending.size >= 16) return sendImage(res, dataUrl)
+      pending.set(key, resizeCover(key, dataUrl, size === 'small')
+        .catch(() => null).finally(() => pending.delete(key)))
+    }
+    result = await pending.get(key)
+  }
+  if (!result) return sendImage(res, dataUrl)
+  res.type('image/webp').send(result)
 }

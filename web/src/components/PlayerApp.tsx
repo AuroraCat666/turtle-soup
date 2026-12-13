@@ -437,7 +437,7 @@ export function PlayerApp({ roomCode }: { roomCode: string }) {
       <main className={styles.workspace}>
         <aside className={styles.casePanel} aria-labelledby="surface-title">
           <div className={styles.caseContent}>
-            {puzzle && <img className={styles.caseArtwork} src={storyArtwork(puzzle)} alt=""
+            {puzzle && <img className={styles.caseArtwork} src={storyArtwork(puzzle, true)} alt=""
               onError={({ currentTarget }) => {
                 const fallback = storyArtwork({ ...puzzle, hasCover: false })
                 if (currentTarget.getAttribute('src') !== fallback) currentTarget.src = fallback

@@ -7,7 +7,7 @@ import { requireAdmin } from './auth.js'
 import { registerPlayerRoutes } from './playerAuth.js'
 import { createRoomAccess, roomPin } from './roomAccess.js'
 import { registerSocialRoutes } from './social.js'
-import { imageValue, sendImage } from './media.js'
+import { imageValue, sendCover } from './media.js'
 import { registerSubmissionRoutes } from './submissions.js'
 
 function textField(value, label, max) {
@@ -92,9 +92,9 @@ export function createApp({ db, game, logger, adminAuth, webDist, trustProxy = f
     })
   })
 
-  app.get('/api/puzzles/:id/cover', (req, res) => {
+  app.get('/api/puzzles/:id/cover', (req, res, next) => {
     const row = db.prepare('SELECT cover FROM puzzles WHERE id = ? AND archived = 0').get(Number(req.params.id))
-    sendImage(res, row?.cover)
+    sendCover(res, row?.cover, req.query.size).catch(next)
   })
 
   app.get('/api/health', (req, res) => {

@@ -165,7 +165,7 @@ export function LobbyPage() {
                   <article>
                     <a className="ef-record" href={'/puzzle/' + puzzle.id} aria-label={puzzle.title}>
                       <span className="ef-tag">No.{recordNumber(puzzle.id)}</span>
-                      <img src={storyArtwork(puzzle)} alt="" loading="lazy" />
+                      <img src={storyArtwork(puzzle, true)} alt="" loading="lazy" decoding="async" />
                       <div className="name">
                         <h3>{puzzle.title.replace(/^【(?:红|清)汤】/, '')}</h3>
                         <p className="ef-read">{puzzle.surface}</p>

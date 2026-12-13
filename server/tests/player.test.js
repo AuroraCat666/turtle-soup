@@ -43,7 +43,7 @@ async function fixture(options = {}) {
   }
 
   return {
-    db, game, client,
+    db, game, client, url,
     async close() {
       game.close()
       await new Promise((resolve) => server.close(resolve))
@@ -282,4 +282,23 @@ test('同局可重连、玩过后仅可主持、提前退出后看过复盘才�
   assert.equal((await player(otherPath + '/events')).status, 409)
   assert.ok((await departed(roomPath)).data.puzzle.bottom)
   assert.equal((await departed(otherPath + '/access', 'POST', { pin: '8989' })).status, 409)
+})
+
+test('列表缩略图可缓存，更新封面后重新生成，原图和账号接口仍禁用缓存', async () => {
+  const f = await fixture()
+  try {
+    const url = f.url + '/api/puzzles/25/cover'
+    const original = await fetch(url)
+    const thumb = await fetch(url + '?size=small')
+    assert.equal(original.headers.get('cache-control'), 'no-store')
+    assert.equal(thumb.headers.get('content-type'), 'image/webp')
+    assert.match(thumb.headers.get('cache-control'), /max-age=300/)
+    assert.ok((await thumb.arrayBuffer()).byteLength < (await original.arrayBuffer()).byteLength / 3)
+    const large = await fetch(url + '?size=large')
+    assert.notEqual(large.headers.get('etag'), thumb.headers.get('etag'))
+    f.db.exec('UPDATE puzzles SET cover=(SELECT cover FROM puzzles WHERE id=26) WHERE id=25')
+    const changed = await fetch(url + '?size=small')
+    assert.notEqual(changed.headers.get('etag'), thumb.headers.get('etag'))
+    assert.equal((await fetch(f.url + '/api/player/session')).headers.get('cache-control'), 'no-store')
+  } finally { await f.close() }
 })
