@@ -153,3 +153,12 @@ test('有不同上下文的同一句问题不会跨房间复用', async () => {
   assert.equal(b.answer, '不是')
   assert.equal(b.cached, false)
 })
+
+test('上游回显密钥时禁止发布线索和记录原始响应', async () => {
+  const logger = quietLogger()
+  const judge = new Judge({ aiConfig: AI_CONFIG, logger,
+    callModel: async () => JSON.stringify({ clue: AI_CONFIG.apiKey }) })
+  await assert.rejects(judge.generateClue({ roomId: 1, puzzle, context: [] }))
+  assert.equal(logger.entries.length, 1)
+  assert.ok(!JSON.stringify(logger.entries).includes(AI_CONFIG.apiKey))
+})

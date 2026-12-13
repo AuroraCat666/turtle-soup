@@ -12,9 +12,22 @@ function shanghaiDate() {
 }
 
 export class AppLogger {
-  constructor(logDir) {
+  constructor(logDir, apiKey = '') {
+    this.apiKey = apiKey
     this.logDir = logDir
     fs.mkdirSync(logDir, { recursive: true })
+  }
+
+  sanitize(entry) {
+    const clean = { ...entry }
+    // Keep structured diagnostics only, including when reading older files.
+    delete clean.rawOutputs
+    delete clean.raw
+    return JSON.parse(JSON.stringify(clean, (_, value) => {
+      if (typeof value !== 'string') return value
+      const text = this.apiKey ? value.replaceAll(this.apiKey, '[REDACTED]') : value
+      return text.replace(/Bearer\s+[^\s"']+|sk-[a-z0-9_-]{12,}/gi, '[REDACTED]')
+    }))
   }
 
   aiFile() {
@@ -22,7 +35,7 @@ export class AppLogger {
   }
 
   writeAi(entry) {
-    const line = JSON.stringify({ time: new Date().toISOString(), ...entry })
+    const line = JSON.stringify({ time: new Date().toISOString(), ...this.sanitize(entry) })
     fs.appendFileSync(this.aiFile(), `${line}\n`, 'utf8')
   }
 
@@ -38,9 +51,9 @@ export class AppLogger {
       const lines = fs.readFileSync(path.join(this.logDir, file), 'utf8').split('\n').filter(Boolean)
       for (let index = lines.length - 1; index >= 0; index -= 1) {
         try {
-          entries.push(JSON.parse(lines[index]))
+          entries.push(this.sanitize(JSON.parse(lines[index])))
         } catch {
-          entries.push({ time: null, parseError: true, raw: lines[index] })
+          entries.push({ time: null, parseError: true })
         }
         if (entries.length >= limit) return entries
       }

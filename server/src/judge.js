@@ -161,6 +161,7 @@ export async function callOpenAiCompatible({ config, messages, timeoutMs, maxTok
   try {
     const response = await fetch(endpointFor(config.baseUrl), {
       method: 'POST',
+      redirect: 'error',
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${config.apiKey}`,
@@ -176,25 +177,19 @@ export async function callOpenAiCompatible({ config, messages, timeoutMs, maxTok
     })
 
     if (!response.ok) {
-      const raw = await response.text().catch(() => '')
-      const error = new Error(`AI HTTP ${response.status}`)
-      error.raw = raw.slice(0, 4000)
-      throw error
+      await response.body?.cancel()
+      throw new Error('AI HTTP ' + response.status)
     }
 
-    const data = await response.json()
+    const data = await response.json().catch(() => null)
     const content = data?.choices?.[0]?.message?.content
     if (typeof content !== 'string') {
-      const error = new Error('AI 响应缺少 choices[0].message.content')
-      error.raw = JSON.stringify(data).slice(0, 4000)
-      throw error
+      throw new Error('AI 响应缺少 choices[0].message.content')
     }
     return content
   } catch (error) {
     if (error?.name === 'AbortError') {
-      const timeoutError = new Error(`AI 调用超时（${timeoutMs}ms）`)
-      timeoutError.raw = ''
-      throw timeoutError
+      throw new Error('AI 调用超时')
     }
     throw error
   } finally {
@@ -206,7 +201,13 @@ export class Judge {
   constructor({ aiConfig, logger, callModel = callOpenAiCompatible, timeoutMs = 20000 }) {
     this.aiConfig = aiConfig
     this.logger = logger
-    this.callModel = callModel
+    this.callModel = async (options) => {
+      const result = await callModel(options)
+      if (aiConfig.apiKey && String(result).includes(aiConfig.apiKey)) {
+        throw new Error('AI 响应含敏感信息')
+      }
+      return result
+    }
     this.timeoutMs = timeoutMs
     this.cache = new Map()
     this.inflight = new Map()
@@ -288,6 +289,7 @@ export class Judge {
         })
         rawOutputs.push(String(raw))
         const clue = parseClueOutput(raw)
+        if (clue?.includes(this.aiConfig.apiKey)) throw new Error('AI 线索含敏感信息')
         if (!clue) throw new Error('AI 输出不是合法线索 JSON')
         this.logger.writeAi({
           room: roomId,
@@ -302,7 +304,7 @@ export class Judge {
         })
         return clue
       } catch (error) {
-        errors.push({ message: error?.message || String(error), raw: error?.raw || '' })
+        errors.push(error?.message || 'AI 调用失败')
       }
     }
 
@@ -314,8 +316,8 @@ export class Judge {
       durationMs: Date.now() - startedAt,
       retried: true,
       attempts: 2,
-      error: errors.map((item) => item.message).join(' | '),
-      rawOutputs: [...rawOutputs, ...errors.map((item) => item.raw).filter(Boolean)],
+      error: errors.join(' | '),
+      rawOutputs,
       fallback: true,
     })
     throw new Error('线索生成失败')
@@ -388,10 +390,7 @@ export class Judge {
         this.#putCache(key, parsed)
         return { ...parsed, notice: null, cached: false }
       } catch (error) {
-        errors.push({
-          message: error?.message || String(error),
-          raw: error?.raw || '',
-        })
+        errors.push(error?.message || 'AI 调用失败')
       }
     }
 
@@ -404,8 +403,8 @@ export class Judge {
       durationMs: Date.now() - startedAt,
       retried: true,
       attempts: 2,
-      error: errors.map((item) => item.message).join(' | '),
-      rawOutputs: [...rawOutputs, ...errors.map((item) => item.raw).filter(Boolean)],
+      error: errors.join(' | '),
+      rawOutputs,
       fallback: true,
     })
     return {

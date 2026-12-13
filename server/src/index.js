@@ -9,7 +9,7 @@ import { AdminAuth } from './auth.js'
 import { initializeAdministrator } from './playerAuth.js'
 import { createApp } from './app.js'
 
-const logger = new AppLogger(config.logDir)
+const logger = new AppLogger(config.logDir, config.ai.apiKey)
 const db = initDatabase(config.dbPath)
 await initializeAdministrator(db, process.env.INITIAL_ADMIN_USERNAME, process.env.INITIAL_ADMIN_PASSWORD)
 const aiConfigured = isAiConfigured()
